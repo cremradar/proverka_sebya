@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Проверь себя: толерантность</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--ink:#f2f6ff;--mut:#a9b6d3;--teal:#37d6c4;--blue:#6b8cff;--amb:#ffc46b;--ok:#3ee0a0;--bad:#ff6b7a;
+--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.5;overflow-x:hidden;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:0;animation:float 18s ease-in-out infinite}
+.b1{width:46vmax;height:46vmax;background:#2a7fff;top:-14vmax;left:-12vmax}
+.b2{width:40vmax;height:40vmax;background:#18c9b4;bottom:-16vmax;right:-10vmax;animation-delay:-6s}
+.b3{width:30vmax;height:30vmax;background:#8a5cff;top:38%;left:48%;opacity:.38;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vmax,4vmax) scale(1.12)}66%{transform:translate(-4vmax,7vmax) scale(.94)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,transparent 40%,rgba(5,8,18,.55))}
+.app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px 36px}
+.glass{width:100%;max-width:680px;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,38px);
+backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
+box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.screen{animation:rise .7s var(--ease) both}
+.screen.out{animation:fall .28s ease-in both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.98);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fall{to{opacity:0;transform:translateY(-14px) scale(.985);filter:blur(6px)}}
+.tag{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:Unbounded,Manrope,Arial,sans-serif;margin:16px 0 12px;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(32px,8vw,52px);font-weight:700;background:linear-gradient(120deg,#fff 10%,var(--teal) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(20px,4.6vw,28px);font-weight:500}
+p.sub{color:var(--mut);font-size:clamp(15px,3.6vw,18px);margin:0 0 26px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:800 17px Manrope,Arial,sans-serif;color:#06121a;padding:16px 30px;border-radius:16px;
+background:linear-gradient(120deg,var(--teal),var(--blue));box-shadow:0 12px 34px rgba(55,214,196,.35);transition:transform .25s var(--ease),box-shadow .25s,filter .25s;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(55,214,196,.5)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-70%}100%{left:130%}}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost::after{display:none}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.chip{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.chip b{color:var(--ink)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.prog{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--blue));box-shadow:0 0 16px var(--teal);transition:width .7s var(--ease)}
+.cnt{font-weight:800;font-size:14px;color:var(--mut);min-width:48px;text-align:right}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;color:var(--ink);font:600 16px/1.35 Manrope,Arial,sans-serif;padding:15px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s,opacity .35s;animation:rise .6s var(--ease) both}
+.opt:nth-child(2){animation-delay:.07s}.opt:nth-child(3){animation-delay:.14s}.opt:nth-child(4){animation-delay:.21s}
+.opt .l{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.09);transition:.35s}
+.opt .ic{margin-left:auto;font-size:22px;opacity:0;transform:scale(.3) rotate(-30deg);transition:.5s var(--ease)}
+.opt:hover:not(.lock){transform:translateX(6px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.opt.lock{cursor:default}
+.opt.dim{opacity:.4}
+.opt.ok{background:linear-gradient(120deg,rgba(62,224,160,.28),rgba(62,224,160,.1));border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 10px 40px rgba(62,224,160,.28)}
+.opt.ok .l{background:var(--ok);color:#06150f}
+.opt.bad{background:linear-gradient(120deg,rgba(255,107,122,.28),rgba(255,107,122,.1));border-color:var(--bad);box-shadow:0 0 0 1px var(--bad),0 10px 40px rgba(255,107,122,.25);animation:shake .5s}
+.opt.bad .l{background:var(--bad);color:#2a0509}
+.opt.ok .ic,.opt.bad .ic{opacity:1;transform:none}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),margin .6s var(--ease);margin-top:0}
+.fb.show{grid-template-rows:1fr;margin-top:20px}
+.fb>div{overflow:hidden}
+.fbin{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.fbin strong{display:block;font-family:Unbounded,Manrope,sans-serif;font-weight:500;font-size:15px;margin-bottom:4px}
+.fbin.g strong{color:var(--ok)}.fbin.r strong{color:var(--bad)}
+.fbin span{color:var(--mut);font-size:15px}
+.next{margin-top:18px;display:flex;justify-content:flex-end}
+.sc{margin:0 0 26px}.sc p{margin:0 0 10px;font-weight:800}
+.sr{display:flex;gap:8px}
+.sr button{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:800 18px Manrope,sans-serif;cursor:pointer;transition:.3s var(--ease)}
+.sr button:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+.sr button.on{background:linear-gradient(120deg,var(--teal),var(--blue));color:#06121a;border-color:transparent;box-shadow:0 8px 28px rgba(55,214,196,.4);transform:translateY(-3px) scale(1.05)}
+.lh{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:11px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;transition:.3s var(--ease)}
+.chips button:hover{transform:translateY(-2px)}
+.chips button.on{background:linear-gradient(120deg,var(--teal),var(--blue));color:#06121a;border-color:transparent;box-shadow:0 8px 24px rgba(55,214,196,.35)}
+.res{text-align:center}
+.ring{position:relative;width:min(240px,64vw);aspect-ratio:1;margin:8px auto 22px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .tr{stroke:rgba(255,255,255,.1)}
+.ring .pg{stroke:url(#g);stroke-dasharray:565;stroke-dashoffset:565;transition:stroke-dashoffset 1.8s var(--ease);filter:drop-shadow(0 0 10px rgba(55,214,196,.6))}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(40px,12vw,58px)}
+.ring .n small{display:block;font-size:14px;font-weight:500;color:var(--mut);text-align:center;margin-top:-6px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+canvas#cf{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+<canvas id="cf"></canvas>
+<main class="app"><div class="glass"><div id="v"></div></div></main>
+<script>
+var Q=[
+{q:"Толерантность — это…",o:["Обязанность соглашаться со всеми", "Равнодушие к мнению других", "Уважительное отношение к человеку, который отличается от нас взглядами, привычками, культурой или образом жизни", "Терпение любого унижения"],c:2,e:"Это не равнодушие, не терпение унижения и не обязанность соглашаться. Это уважение к достоинству другого при сохранении собственного мнения."},
+{q:"Что НЕ входит в толерантность?",o:["Уважать право человека думать иначе", "Сохранять собственное мнение", "Терпеть оскорбления и давление", "Выслушать, прежде чем отвечать"],c:2,e:"Уважение не означает терпеть оскорбления, давление или несправедливость. Границу можно спокойно обозначить."},
+{q:"Индивидуальность — это…",o:["Умение выделяться из толпы", "Совокупность особенностей человека: характера, опыта, интересов, взглядов и способов поведения", "Набор правил группы", "Внешний вид человека"],c:1,e:"В группе мы встречаем людей с разным характером, опытом, темпом работы и взглядами. Эти различия естественны."},
+{q:"Уважение — это…",o:["Согласие с любым мнением", "Вежливое молчание", "Страх перед другим человеком", "Признание ценности и достоинства другого человека, даже если его мнение или поведение отличаются от наших"],c:3,e:"Уважать не значит соглашаться. Можно не принимать мнение, но признавать право человека на него."},
+{q:"Личные границы — это…",o:["Правила, по которым другие обязаны делать, как хочу я", "Условия и пределы, которые помогают человеку чувствовать себя безопасно и комфортно в общении", "Отказ от любого общения", "Обязанность помогать всем"],c:1,e:"Поэтому важно уважать право человека отказаться от помощи или участия, если это не нарушает общих договорённостей."},
+{q:"Что такое конфликт?",o:["Любая громкая ссора", "Столкновение интересов, целей, мнений или потребностей участников", "Любое различие во взглядах", "Нарушение правил группы"],c:1,e:"Конфликт не всегда означает ссору. Разногласие может быть полезным: оно помогает увидеть проблему с разных сторон."},
+{q:"Конфликтная ситуация — это…",o:["Открытая ссора с криком", "Любой разговор двух людей", "Обстоятельства, в которых есть противоречие, способное привести к конфликту", "Ситуация, в которой конфликт уже закончился"],c:2,e:"Конфликтная ситуация это ещё не сам конфликт. Её можно заметить заранее и не допустить обострения."},
+{q:"Профилактика конфликтов — это…",o:["Наказание зачинщика", "Избегание любых споров", "Победа в споре", "Действия, которые заранее уменьшают вероятность конфликта или не дают ему обостриться"],c:3,e:"Это предупреждение возникновения конфликтов и их обострения, а не отказ от обсуждения."},
+{q:"Что чаще всего усиливает конфликт?",o:["Само наличие различий между людьми", "Разный возраст участников", "То, как люди объясняют различия и реагируют на них", "Отсутствие общих интересов"],c:2,e:"Различие само по себе не создаёт конфликт. Многое зависит от общения и от того, как мы толкуем поведение другого."},
+{q:"Принятие различий — это…",o:["Желание переделать всех под себя", "Понимание, что люди могут быть разными и при этом иметь равное достоинство", "Согласие со всеми взглядами", "Отказ от собственного мнения"],c:1,e:"Принять различия не значит отказаться от своей позиции. Люди разные, а достоинство у всех равное."},
+{q:"Эмпатия — это…",o:["Умение убеждать других", "Умение скрывать эмоции", "Желание помогать всем подряд", "Способность попытаться понять чувства и переживания другого человека"],c:3,e:"Эмпатия помогает не делать человека «врагом» только потому, что он не согласен с нами."},
+{q:"Активное слушание — это…",o:["Молчать, пока собеседник не закончит", "Сразу давать советы", "Соглашаться со всем сказанным", "Внимательное слушание с уточнением и проверкой, правильно ли мы поняли"],c:3,e:"Например: «Правильно ли я понял, что…?» Сначала выслушай, затем отвечай."},
+{q:"Конструктивный диалог — это…",o:["Спор, в котором один убеждает остальных", "Обсуждение проблемы без унижения, угроз и личных обвинений", "Разговор без единого несогласия", "Обсуждение только приятных тем"],c:1,e:"В диалоге можно не соглашаться, но обсуждать нужно проблему, а не унижать человека."},
+{q:"Компромисс — это…",o:["Победа одной из сторон", "Совместный поиск решения, учитывающего важные интересы участников", "Решение, при котором стороны идут на взаимные уступки", "Отказ от обсуждения"],c:2,e:"Каждая сторона уступает что-то. А совместный поиск решения с учётом интересов всех — это уже сотрудничество."},
+{q:"Сотрудничество — это…",o:["Каждый уступает понемногу", "Один решает за всех", "Распределение задач без обсуждения", "Совместный поиск решения, учитывающего важные интересы участников"],c:3,e:"От компромисса оно отличается тем, что решение ищут вместе, учитывая интересы каждого."},
+{q:"Что такое «Я-сообщение»?",o:["Фраза со словом «я», в которой всё равно обвиняют собеседника", "Способ выразить позицию через описание ситуации, своих чувств и просьбы, не обвиняя собеседника", "Молчаливое согласие", "Критика личности человека"],c:1,e:"Формула: «Когда происходит… я чувствую… потому что для меня важно… Я предлагаю…»."}];
+var SC=[['useful','Насколько занятие было полезным?','не полезно','очень полезно'],['clear','Насколько понятной была лекция?','непонятно','всё понятно'],['fun','Насколько интересными были упражнения и кейсы?','скучно','очень интересно'],['hosts','Как вам работа ведущих?','слабо','отлично'],['safe','Комфортно ли было участвовать?','неуютно','очень комфортно']];
+var LIKE=['Очень понравилось','Скорее да','Скорее нет','Не понравилось'];
+var v=document.getElementById('v'),idx=0,score=0,order=[],R={},LOG=[];
+var MAIL='cremradar@gmail.com';
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function go(build){var s=v.firstChild;var run=function(){v.innerHTML='';var n=E('div','screen');build(n);v.appendChild(n);window.scrollTo({top:0,behavior:'smooth'})};
+if(s){s.classList.add('out');setTimeout(run,270)}else run()}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function intro(){idx=0;score=0;R={};LOG=[];go(function(n){
+n.appendChild(E('span','tag','Мини-проверка'));n.appendChild(E('h1',null,'Проверь себя'));
+n.appendChild(E('p','sub','Толерантность как фактор профилактики конфликтов. Проверьте, как вы запомнили основные понятия лекции. Правильный ответ вы увидите сразу.'));
+var st=E('div','stats');[['Вопросов',String(Q.length)],['Времени','≈ 6 мин']].forEach(function(x){var c=E('div','chip');c.innerHTML=x[0]+': <b></b>';c.lastChild.textContent=x[1];st.appendChild(c)});n.appendChild(st);
+var b=E('button','btn','Начать');b.onclick=function(){question()};n.appendChild(b)})}
+
+function question(){var q=Q[idx];order=shuffle(q.o.map(function(t,i){return i}));go(function(n){
+var top=E('div','top');var p=E('div','prog');var i=E('i');p.appendChild(i);top.appendChild(p);top.appendChild(E('div','cnt',(idx+1)+' / '+Q.length));n.appendChild(top);
+setTimeout(function(){i.style.width=(idx/Q.length*100)+'%';setTimeout(function(){i.style.width=((idx+1)/Q.length*100)+'%'},60)},30);
+n.appendChild(E('h2',null,q.q));var box=E('div','opts');var done=false;
+var fb=E('div','fb'),fi=E('div'),fin=E('div','fbin');fi.appendChild(fin);fb.appendChild(fi);
+var nx=E('div','next'),nb=E('button','btn',idx<Q.length-1?'Дальше →':'К оценке →');nb.style.display='none';nb.onclick=function(){idx++;idx<Q.length?question():rate()};nx.appendChild(nb);
+order.forEach(function(oi,k){var o=E('button','opt');o.appendChild(E('span','l','ABCD'[k]));o.appendChild(E('span',null,q.o[oi]));var ic=E('span','ic');o.appendChild(ic);
+o.onclick=function(){if(done)return;done=true;var good=oi===q.c;if(good)score++;LOG[idx]={q:q.q,a:q.o[oi],ok:good};
+[].forEach.call(box.children,function(b,j){b.classList.add('lock');var is=order[j]===q.c;if(is){b.classList.add('ok');b.querySelector('.ic').textContent='✓'}else if(b===o){b.classList.add('bad');ic.textContent='✕'}else b.classList.add('dim')});
+fin.classList.add(good?'g':'r');var s=E('strong',null,good?'Верно!':'Не совсем');var sp=E('span',null,q.e);fin.appendChild(s);fin.appendChild(sp);
+fb.classList.add('show');nb.style.display='';if(good)burst(o,18);setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'nearest'})},400)};
+box.appendChild(o)});
+n.appendChild(box);n.appendChild(fb);n.appendChild(nx)})}
+
+function rate(){go(function(n){
+n.appendChild(E('span','tag','Ваше мнение'));n.appendChild(E('h2',null,'Оцените занятие'));
+n.appendChild(E('p','sub','Это быстро. Выберите оценку от 1 до 5.'));
+var fin=E('button','btn','Отправить →');
+function chk(){fin.disabled=!(SC.every(function(s){return R[s[0]]})&&R.like!=null)}
+SC.forEach(function(s){var d=E('div','sc');d.appendChild(E('p',null,s[1]));var r=E('div','sr');
+for(var k=1;k<=5;k++)(function(k){var b=E('button',null,String(k));b.onclick=function(){R[s[0]]=k;[].forEach.call(r.children,function(x){x.classList.toggle('on',x===b)});chk()};r.appendChild(b)})(k);
+d.appendChild(r);var h=E('div','lh');h.appendChild(E('span',null,'1 — '+s[2]));h.appendChild(E('span',null,'5 — '+s[3]));d.appendChild(h);n.appendChild(d)});
+var d=E('div','sc');d.appendChild(E('p',null,'Понравилось занятие в целом?'));var ch=E('div','chips');
+LIKE.forEach(function(t,j){var b=E('button',null,t);b.onclick=function(){R.like=j;[].forEach.call(ch.children,function(x){x.classList.toggle('on',x===b)});chk()};ch.appendChild(b)});d.appendChild(ch);n.appendChild(d);
+fin.disabled=true;fin.onclick=function(){fin.disabled=true;fin.textContent='Отправляем…';send().then(function(ok){result(ok)})};n.appendChild(fin)})}
+
+function send(){var d={_subject:'Анкета: Толерантность — ответ студента',_template:'table',_captcha:'false','Мини-проверка':score+' из '+Q.length};
+LOG.forEach(function(l,i){d['Вопрос '+(i+1)+'. '+l.q]=l.a+(l.ok?' (верно)':' (неверно)')});
+SC.forEach(function(s){d[s[1]]=R[s[0]]+' из 5'});d['Понравилось в целом']=LIKE[R.like];
+return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(x){return x.ok}).catch(function(){return false})}
+
+function result(ok){go(function(n){n.className+=' res';var pct=score/Q.length;
+n.appendChild(E('span','tag','Результат'));
+var ring=E('div','ring');ring.innerHTML='<svg viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37d6c4"/><stop offset="1" stop-color="#6b8cff"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="90"/><circle class="pg" cx="100" cy="100" r="90"/></svg><div class="n"><div><span id="num">0</span><small>из '+Q.length+'</small></div></div>';
+n.appendChild(ring);
+var msg=pct>=.9?'Вау, вы эксперт по толерантности!':pct>=.7?'Отличный результат!':pct>=.5?'Хорошо, но есть что освежить':'Вернитесь к материалу, и всё получится';
+n.appendChild(E('h2',null,msg));n.appendChild(E('p','sub','Спасибо за оценку занятия. Ваши ответы помогают нам стать лучше.'));
+var st=E('p','sub',ok?'✓ Ответы отправлены':'');if(ok)st.style.color='var(--ok)';
+if(!ok){var rb=E('button','btn','Отправить ещё раз');rb.onclick=function(){rb.disabled=true;rb.textContent='Отправляем…';send().then(function(o){if(o){rb.remove();st.textContent='✓ Ответы отправлены';st.style.color='var(--ok)'}else{rb.disabled=false;rb.textContent='Отправить ещё раз'}})};st.appendChild(rb)}
+n.appendChild(st);
+var row=E('div','row'),b=E('button','btn ghost','Пройти ещё раз');b.onclick=intro;row.appendChild(b);n.appendChild(row);
+setTimeout(function(){ring.querySelector('.pg').style.strokeDashoffset=565*(1-pct);var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1500);document.getElementById('num').textContent=Math.round(score*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},250);
+if(pct>=.7)setTimeout(function(){burst(ring,110)},900)})}
+
+var cv=document.getElementById('cf'),cx=cv.getContext('2d'),P=[],run=false;
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+function burst(el,n){var r=el.getBoundingClientRect(),X=(r.left+r.width/2)*devicePixelRatio,Y=(r.top+r.height/2)*devicePixelRatio,C=['#37d6c4','#6b8cff','#ffc46b','#3ee0a0','#fff'];
+for(var i=0;i<n;i++){var a=Math.random()*6.283,s=(4+Math.random()*9)*devicePixelRatio;P.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4*devicePixelRatio,w:(5+Math.random()*6)*devicePixelRatio,c:C[i%5],r:Math.random()*6,vr:Math.random()*.4-.2,l:1})}
+if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});
+P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28*devicePixelRatio;p.vx*=.985;p.r+=p.vr;p.l-=.011;cx.save();cx.globalAlpha=Math.max(0,p.l);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()});
+if(P.length)requestAnimationFrame(tick);else run=false}
+intro();
+</script>
+</body>
+</html>
